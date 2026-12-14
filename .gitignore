@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Generoitu data (GitHub Actions tuottaa julkaisuun)
+site/data/*.json

@@ -1,0 +1,62 @@
+name: Päivitä säteilydata ja julkaise
+
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"   # n. 20 min välein (GitHub voi viivästää ajoja)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  testit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+
+  paivita:
+    needs: testit
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.julkaisu.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Historia säilytetään julkaistulla sivulla: haetaan edellinen versio sieltä.
+      # Ensimmäisellä kerralla tiedostoa ei ole, jolloin haetaan 31 vrk taaksepäin (~5 min).
+      - name: Lataa edellinen historia
+        run: |
+          mkdir -p site/data
+          curl -fsSL "${{ steps.pages.outputs.base_url }}/data/historia.json" -o site/data/historia.json \
+            || echo "Ei aiempaa historiaa – aloitetaan alusta."
+
+      - name: Hae uudet mittaukset
+        run: python -m mittari.paivita --historia site/data/historia.json --ulos site/data/asemat.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: julkaisu
+        uses: actions/deploy-pages@v4

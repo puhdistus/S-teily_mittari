@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Säteilymittari – ulkoisen säteilyn annos Suomessa</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Säteilymittari</h1>
+    <div id="tilanne" class="tilanne" role="status" aria-live="polite">Ladataan…</div>
+  </header>
+
+  <main>
+    <div id="kartta" aria-label="Kartta mittausasemista"></div>
+
+    <aside id="paneeli">
+      <section id="asema">
+        <p class="vihje">Valitse asema kartalta tai napsauta mitä tahansa kohtaa kartalla:
+          näytetään lähin mittausasema.</p>
+      </section>
+
+      <section id="asetukset">
+        <h2>Oma oleskelu</h2>
+        <label>Aika sisätiloissa: <output id="sisa-arvo">80 %</output>
+          <input id="sisa" type="range" min="0" max="100" step="5" value="80">
+        </label>
+        <label>Rakennus
+          <select id="suoja">
+            <option value="0.5">Puutalo (S ≈ 0,5)</option>
+            <option value="0.2" selected>Kivi- tai tiilitalo (S ≈ 0,2)</option>
+            <option value="0.05">Kerrostalo, keskikerros (S ≈ 0,05)</option>
+            <option value="1">Ei suojaa (S = 1)</option>
+          </select>
+        </label>
+        <p class="pieni">Lisäannos sinulle = lisäannos asemalla × (f<sub>ulko</sub> + f<sub>sisä</sub> · S),
+          missä S on rakennuksen suojauskerroin. Kertoimet ovat suuntaa-antavia.</p>
+      </section>
+
+      <section class="pieni">
+        <h2>Tietoa</h2>
+        <p>Data: STUKin automaattinen annosnopeusverkko, Ilmatieteen laitoksen avoin data (CC BY 4.0).
+          Suure on ympäristöannosekvivalenttinopeus H*(10) 10 minuutin keskiarvona.</p>
+        <p><b>Ei virallinen palvelu.</b> Mittari kuvaa ulkoista säteilyä asemien kohdalla eikä sisällä
+          sisäistä annosta (hengitys, ravinto). Säteilytilanteessa toimi viranomaisten ohjeiden mukaan:
+          <a href="https://stuk.fi" target="_blank" rel="noopener">stuk.fi</a>, Yle ja 112 Suomi -sovellus.</p>
+        <p id="paivitys"></p>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

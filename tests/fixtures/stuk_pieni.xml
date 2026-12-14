@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lyhennetty esimerkki opendata.fmi.fi:n vastauksesta (rakenne kuten oikeassa datassa). -->
+<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:gmlcov="http://www.opengis.net/gmlcov/1.0" xmlns:swe="http://www.opengis.net/swe/2.0"
+    xmlns:target="http://xml.fmi.fi/namespace/om/atmosphericfeatures/1.1" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <wfs:member>
+    <target:LocationCollection gml:id="sampled-target-1-1">
+      <target:member>
+        <target:Location gml:id="obsloc-fmisid-103170-pos">
+          <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103170</gml:identifier>
+          <gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Helsinki Vuosaaren Satama</gml:name>
+          <gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103170</gml:name>
+          <target:representativePoint xlink:href="#point-103170"/>
+          <target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Helsinki</target:region>
+        </target:Location>
+      </target:member>
+      <target:member>
+        <target:Location gml:id="obsloc-fmisid-103172-pos">
+          <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103172</gml:identifier>
+          <gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Espoo</gml:name>
+          <target:representativePoint xlink:href="#point-103172"/>
+          <target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Espoo</target:region>
+        </target:Location>
+      </target:member>
+    </target:LocationCollection>
+    <gml:MultiPoint>
+      <gml:pointMember><gml:Point gml:id="point-103170"><gml:pos>60.22290 25.17880 </gml:pos></gml:Point></gml:pointMember>
+      <gml:pointMember><gml:Point gml:id="point-103172"><gml:pos>60.20780 24.74090 </gml:pos></gml:Point></gml:pointMember>
+    </gml:MultiPoint>
+    <gmlcov:MultiPointCoverage>
+      <gml:domainSet>
+        <gmlcov:SimpleMultiPoint>
+          <gmlcov:positions>
+                60.22290 25.17880  1797188400
+                60.22290 25.17880  1797189000
+                60.22290 25.17880  1797189600
+                60.20780 24.74090  1797188400
+                60.20780 24.74090  1797189000
+                60.20780 24.74090  1797189600
+          </gmlcov:positions>
+        </gmlcov:SimpleMultiPoint>
+      </gml:domainSet>
+      <gml:rangeSet>
+        <gml:DataBlock>
+          <gml:doubleOrNilReasonTupleList>
+                0.112 0.006
+                0.109 0.006
+                NaN NaN
+                0.090 0.010
+                0.095 0.010
+                0.100 0.010
+          </gml:doubleOrNilReasonTupleList>
+        </gml:DataBlock>
+      </gml:rangeSet>
+      <gmlcov:rangeType>
+        <swe:DataRecord>
+          <swe:field name="DR_PT10M_avg" xlink:href="x"/>
+          <swe:field name="DRS1_PT10M_avg" xlink:href="x"/>
+        </swe:DataRecord>
+      </gmlcov:rangeType>
+    </gmlcov:MultiPointCoverage>
+  </wfs:member>
+</wfs:FeatureCollection>

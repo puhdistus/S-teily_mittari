@@ -1,0 +1,57 @@
+:root {
+  --normaali: #2e7d32;
+  --koholla: #e6a100;
+  --halytys: #c62828;
+  --ei-dataa: #9e9e9e;
+  --tausta: #f6f7f9;
+  --teksti: #1d2330;
+  --heikko: #5b6475;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--teksti);
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--tausta); }
+
+header { display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; background: #fff;
+         border-bottom: 1px solid #dde1e7; flex-wrap: wrap; }
+h1 { font-size: 1.2rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 .5rem; }
+
+.tilanne { padding: .35rem .75rem; border-radius: 6px; font-weight: 600; background: #eceff3; }
+.tilanne.normaali { background: #e6f4e7; color: var(--normaali); }
+.tilanne.koholla { background: #fff4d6; color: #8a6100; }
+.tilanne.yksittainen_halytys { background: #ffe9c7; color: #8a4b00; }
+.tilanne.sateilytilanne { background: var(--halytys); color: #fff; }
+
+main { flex: 1; display: flex; min-height: 0; }
+#kartta { flex: 1; min-height: 300px; }
+#paneeli { width: 360px; overflow-y: auto; padding: 1rem; background: #fff; border-left: 1px solid #dde1e7; }
+#paneeli section { margin-bottom: 1.25rem; }
+
+@media (max-width: 760px) {
+  main { flex-direction: column; }
+  #kartta { flex: none; height: 55vh; }
+  #paneeli { width: auto; border-left: none; border-top: 1px solid #dde1e7; }
+}
+
+.vihje { color: var(--heikko); }
+.pieni { font-size: .85rem; color: var(--heikko); }
+label { display: block; margin-bottom: .75rem; }
+input[type=range], select { width: 100%; margin-top: .25rem; }
+
+.iso { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.yksikko { font-size: 1rem; font-weight: 400; color: var(--heikko); }
+.merkki { display: inline-block; padding: .1rem .5rem; border-radius: 4px; font-size: .8rem; color: #fff; }
+.merkki.normaali { background: var(--normaali); }
+.merkki.koholla { background: var(--koholla); }
+.merkki.halytys { background: var(--halytys); }
+.merkki.ei_dataa { background: var(--ei-dataa); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .3rem .25rem; border-bottom: 1px solid #eceff3; }
+th:first-child, td:first-child { text-align: left; white-space: nowrap; }
+th { font-weight: 600; font-size: .8rem; color: var(--heikko); }
+
+.kayra { width: 100%; height: 70px; display: block; margin: .5rem 0; }
+.kayra .viiva { fill: none; stroke: #2f5fa7; stroke-width: 1.5; }
+.kayra .taustaviiva { stroke: var(--heikko); stroke-dasharray: 3 3; stroke-width: 1; }
