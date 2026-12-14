@@ -222,6 +222,7 @@ document.getElementById("suoja").addEventListener("change", piirraAsema);
     return;
   }
   piirraKaikki();
+  kartta.fitBounds(L.latLngBounds(data.asemat.map((a) => [a.lat, a.lon])), { padding: [12, 12] });
   await haeReaaliaikainen();
   setInterval(haeReaaliaikainen, REAALIAIKA_VALI_MS);
 })();
